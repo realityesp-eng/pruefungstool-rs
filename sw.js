@@ -6,12 +6,11 @@
    Prüfung nichts unter der Hand. */
 "use strict";
 
-const LAGER = "rs-9c53addd7c";
+const LAGER = "rs-13c01f55f7";
 const DATEIEN = [
   "./",
   "index.html",
   "konfig.js",
-  "start-pwa.js",
   "manifest.webmanifest",
   "app.js",
   "fragen.js",
@@ -27,7 +26,13 @@ const DATEIEN = [
 ];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(LAGER).then(l => l.addAll(DATEIEN)));
+  e.waitUntil(caches.open(LAGER).then(lager => {
+    // einzeln statt addAll: eine fehlende Datei soll nicht die ganze
+    // Hinterlegung verhindern
+    return Promise.all(DATEIEN.map(d =>
+      lager.add(d).catch(f => console.warn("nicht hinterlegt:", d, f))
+    ));
+  }));
 });
 
 self.addEventListener("activate", e => {

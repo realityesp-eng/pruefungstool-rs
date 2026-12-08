@@ -321,6 +321,9 @@
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(function () {});
     }
+    if (navigator.storage && navigator.storage.persist) {
+      navigator.storage.persist().catch(function () {});
+    }
     var neu = location.search.indexOf("einrichten") >= 0;
     Promise.all([lesen("daten"), lesen("unterlagen")]).then(function (r) {
       if (neu || !r[0]) { zeigeEinrichtung(!!r[0]); return; }
