@@ -144,8 +144,9 @@
     var k2 = el("div", { "class": "rs-kasten" });
     k2.appendChild(el("h2", {}, "Aus einer Datei laden"));
     k2.appendChild(el("p", {}, "Die Datei endet auf .rspaket und liegt in „Dateien“."));
-    var auswahl = el("input", { type: "file", accept: ".rspaket,.json,application/json",
-                                stil: "display:none" });
+    // Ohne "accept": iPadOS kennt die Endung .rspaket nicht und würde die
+    // Datei sonst ausgrauen. Geprüft wird stattdessen der Inhalt.
+    var auswahl = el("input", { type: "file", stil: "display:none" });
     auswahl.onchange = function () { if (auswahl.files[0]) ausDerDatei(auswahl.files[0]); };
     var knopf2 = el("button", { "class": "rs-knopf still" }, "Datei auswählen");
     knopf2.onclick = function () { auswahl.click(); };

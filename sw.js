@@ -6,7 +6,7 @@
    Prüfung nichts unter der Hand. */
 "use strict";
 
-const LAGER = "rs-13c01f55f7";
+const LAGER = "rs-fcd59b3709";
 const DATEIEN = [
   "./",
   "index.html",
