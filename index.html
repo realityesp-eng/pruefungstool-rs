@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Prüfungstool">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="apple-touch-icon" href="symbol-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Prüfungstool RS</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+
+<script>
+/* Start-Diagnose: zeigt auf dem Bildschirm, falls das Programm nicht anlaeuft.
+   Bewusst in altem JavaScript geschrieben, damit es ueberall ausgefuehrt wird. */
+(function () {
+  var meldungen = [];
+  function umgebung() {
+    var z = "";
+    function t(n, v) { z += n + ": " + v + "\n"; }
+    t("Geraet", navigator.userAgent);
+    t("Daten geladen", typeof OFFLINE_DATEN);
+    t("Offline-Unterbau", typeof window.OFFLINE);
+    t("PDF-Bibliothek", typeof window.PDFLib);
+    t("Programm (start)", typeof window.start);
+    t("Programm (geheZu)", typeof window.geheZu);
+    t("Array.flat", typeof [].flat);
+    t("Object.entries", typeof Object.entries);
+    t("Bildschirm", window.innerWidth + " x " + window.innerHeight);
+    return z;
+  }
+  function zeigen() {
+    var k = document.getElementById("startfehler");
+    if (!k) {
+      k = document.createElement("pre");
+      k.id = "startfehler";
+      k.className = "startfehler";
+      (document.body || document.documentElement).appendChild(k);
+    }
+    k.textContent = "Start-Diagnose\n\n" + meldungen.join("\n") + "\n\n" + umgebung();
+  }
+  window.addEventListener("error", function (e) {
+    var wo = (e.filename || "").split("/").pop();
+    meldungen.push("FEHLER: " + (e.message || "unbekannt")
+      + (wo ? "  [" + wo + ", Zeile " + (e.lineno || "?") + "]" : ""));
+    zeigen();
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    var g = e.reason && (e.reason.message || e.reason);
+    meldungen.push("ABBRUCH: " + (g || "unbekannt"));
+    zeigen();
+  });
+  setTimeout(function () {
+    if (document.getElementById("rs-start")) return;
+    var navi = document.getElementById("navi");
+    if (navi && navi.children.length) return;         // alles gut
+    meldungen.push("Das Programm ist nicht angelaufen.");
+    zeigen();
+  }, 4000);
+})();
+</script>
+
+<header class="kopf">
+  <div class="marke">
+    <span class="logo">RS</span>
+    <div>
+      <strong>Prüfungstool</strong>
+      <span class="klein" id="kopf-schule"></span>
+    </div>
+  </div>
+  <nav class="schritte" id="navi"></nav>
+  <div class="kopf-rechts">
+    <div class="uhr" id="uhr" hidden>
+      <span class="uhr-teil" id="uhr-teil"></span>
+      <span class="uhr-zeit" id="uhr-zeit">00:00</span>
+      <button class="uhr-knopf" id="uhr-pause" title="Anhalten / fortsetzen">||</button>
+      <button class="uhr-knopf" id="uhr-neustart" title="Messung dieses Prüfungsteils neu starten">↺</button>
+    </div>
+    <span class="status" id="speicher-status">bereit</span>
+    <button class="knopf geist" id="btn-fragen">Fragen</button>
+    <button class="knopf geist" id="btn-entwuerfe" title="Begonnene Prüfungen – wechseln, fortsetzen, löschen">Entwürfe</button>
+    <button class="knopf geist" id="btn-pflege" title="Fragen, Fallbeispiele, Skills und Einstellungen bearbeiten">Pflege</button>
+    <button class="knopf geist" id="btn-archiv">Archiv</button>
+  </div>
+</header>
+
+<main id="inhalt"></main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-kopf">
+      <strong id="modal-titel"></strong>
+      <button class="knopf geist" id="modal-zu">Schließen</button>
+    </div>
+    <div class="modal-inhalt" id="modal-inhalt"></div>
+  </div>
+</div>
+
+<div class="verbindung-weg" id="verbindung-weg" hidden></div>
+
+<div class="uhr uhr-schwebend" id="uhr-schwebend" hidden>
+  <span class="uhr-teil" id="uhr2-teil"></span>
+  <span class="uhr-zeit" id="uhr2-zeit">00:00</span>
+</div>
+
+<div class="hinweis-leiste" id="toast" hidden></div>
+
+<footer class="siegel" id="siegel"></footer>
+
+<script src="konfig.js"></script>
+<script src="start-pwa.js"></script>
+</body>
+</html>

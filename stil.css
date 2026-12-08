@@ -1,0 +1,607 @@
+:root{
+  --bg:#f1f5f9; --flaeche:#ffffff; --flaeche2:#f8fafc; --rand:#e2e8f0;
+  --text:#0f172a; --text2:#475569; --text3:#94a3b8;
+  --akzent:#1d4ed8; --akzent-hell:#dbeafe;
+  --gruen:#15803d; --gruen-hell:#dcfce7;
+  --rot:#b91c1c; --rot-hell:#fee2e2;
+  --grau:#64748b; --grau-hell:#f1f5f9;
+  --gelb:#a16207; --gelb-hell:#fef3c7;
+  --radius:10px;
+  --schatten:0 1px 2px rgba(15,23,42,.06), 0 4px 12px rgba(15,23,42,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1120; --flaeche:#111827; --flaeche2:#0f172a; --rand:#1f2937;
+    --text:#e5e7eb; --text2:#9ca3af; --text3:#6b7280;
+    --akzent:#60a5fa; --akzent-hell:#1e3a8a;
+    --gruen:#4ade80; --gruen-hell:#14532d;
+    --rot:#f87171; --rot-hell:#7f1d1d;
+    --gelb:#fbbf24; --gelb-hell:#78350f;
+    --grau-hell:#1f2937;
+    --schatten:0 1px 2px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--text);
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font:inherit;color:inherit}
+
+/* ---------- Kopf ---------- */
+.kopf{
+  display:flex;align-items:center;gap:20px;
+  padding:9px 18px;background:var(--flaeche);border-bottom:1px solid var(--rand);
+}
+.marke{display:flex;align-items:center;gap:10px;min-width:190px}
+.logo{
+  display:grid;place-items:center;width:32px;height:32px;border-radius:8px;
+  background:var(--akzent);color:#fff;font-weight:700;font-size:12px;letter-spacing:.5px;
+}
+.marke strong{display:block;font-size:14px;line-height:1.2}
+.klein{font-size:11px;color:var(--text3)}
+.schritte{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.schritte button{
+  border:1px solid transparent;background:none;padding:7px 13px;border-radius:8px;
+  color:var(--text2);cursor:pointer;font-size:13px;display:flex;align-items:center;gap:7px;
+}
+.schritte button:hover{background:var(--grau-hell)}
+.schritte button.aktiv{background:var(--akzent-hell);color:var(--akzent);font-weight:600}
+.schritte .nr{
+  display:grid;place-items:center;width:19px;height:19px;border-radius:50%;
+  background:var(--grau-hell);font-size:11px;font-weight:600;color:var(--text2);
+}
+.schritte button.aktiv .nr{background:var(--akzent);color:#fff}
+.kopf-rechts{display:flex;align-items:center;gap:10px}
+.status{font-size:11px;color:var(--text3)}
+.status.gespeichert{color:var(--gruen)}
+
+/* ---------- Knöpfe ---------- */
+.knopf{
+  border:1px solid var(--rand);background:var(--flaeche);padding:8px 14px;border-radius:8px;
+  cursor:pointer;font-size:13px;font-weight:500;transition:.12s;
+}
+.knopf:hover{background:var(--grau-hell)}
+.knopf.haupt{background:var(--akzent);border-color:var(--akzent);color:#fff}
+.knopf.haupt:hover{filter:brightness(1.08)}
+.knopf.geist{background:none}
+.knopf.gross{padding:12px 22px;font-size:15px;font-weight:600}
+.knopf:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- Layout ---------- */
+main{padding:18px;max-width:1700px;margin:0 auto}
+.karte{
+  background:var(--flaeche);border:1px solid var(--rand);border-radius:var(--radius);
+  padding:16px 18px;margin-bottom:14px;box-shadow:var(--schatten);
+}
+.karte > h2{margin:0 0 12px;font-size:15px;display:flex;align-items:center;gap:9px}
+.karte > h2 .punkt{width:9px;height:9px;border-radius:3px;background:var(--akzent)}
+.raster{display:grid;gap:12px}
+.raster.z2{grid-template-columns:repeat(2,1fr)}
+.raster.z3{grid-template-columns:repeat(3,1fr)}
+.raster.z4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.raster.z2,.raster.z3,.raster.z4{grid-template-columns:1fr}}
+label.feld{display:block;font-size:12px;color:var(--text2);margin-bottom:4px;font-weight:500}
+input[type=text],input[type=date],input[type=time],select,textarea{
+  width:100%;padding:9px 11px;border:1px solid var(--rand);border-radius:8px;
+  background:var(--flaeche2);
+}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--akzent);outline-offset:-1px}
+textarea{min-height:80px;resize:vertical}
+
+/* ---------- Arbeitsfläche Bewertung ---------- */
+.arbeit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:1150px){.arbeit{grid-template-columns:1fr}}
+.spalte{min-width:0}
+.klebrig{position:sticky;top:12px}
+
+/* ---------- Bogen ---------- */
+.abschnitt{border:1px solid var(--rand);border-radius:var(--radius);margin-bottom:10px;overflow:hidden;background:var(--flaeche)}
+.abschnitt-kopf{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--flaeche2);
+  border-bottom:1px solid var(--rand);cursor:pointer;user-select:none;
+}
+.abschnitt-kopf .balken{width:4px;height:18px;border-radius:2px;background:var(--grau)}
+.abschnitt-kopf h3{margin:0;font-size:13.5px;flex:1}
+.abschnitt-kopf .zaehler{font-size:11px;color:var(--text3);font-variant-numeric:tabular-nums}
+.abschnitt-kopf .schnell{display:flex;gap:4px}
+.abschnitt-kopf .schnell button{
+  border:1px solid var(--rand);background:var(--flaeche);border-radius:6px;
+  padding:2px 8px;font-size:11px;cursor:pointer;color:var(--text2);
+}
+.abschnitt-kopf .schnell button:hover{background:var(--gruen-hell);color:var(--gruen)}
+.abschnitt-koerper{padding:4px 0}
+.abschnitt.zu .abschnitt-koerper{display:none}
+
+.zeile{
+  display:flex;align-items:center;gap:10px;padding:5px 12px;border-bottom:1px solid transparent;
+}
+.zeile:hover{background:var(--flaeche2)}
+.zeile.markiert{background:var(--akzent-hell);border-radius:6px}
+.zeile .titel{flex:1;font-size:13px;min-width:0}
+.zeile .titel .stern{color:var(--rot);font-weight:700}
+.zeile.kritisch .titel{font-weight:500}
+.wahl{display:flex;gap:3px;flex-shrink:0}
+.wahl button{
+  min-width:40px;height:30px;border:1px solid var(--rand);background:var(--flaeche);
+  border-radius:7px;cursor:pointer;font-size:14px;display:grid;place-items:center;
+  color:var(--text3);transition:.1s;
+}
+.wahl button:hover{border-color:var(--text3)}
+.wahl button.an[data-w=korrekt]{background:var(--gruen-hell);border-color:var(--gruen);color:var(--gruen)}
+.wahl button.an[data-w=fehlerhaft]{background:var(--rot-hell);border-color:var(--rot);color:var(--rot)}
+.wahl button.an[data-w=nicht_erforderlich]{background:var(--grau-hell);border-color:var(--grau);color:var(--grau)}
+.wahl button.an[data-w=ja]{background:var(--rot-hell);border-color:var(--rot);color:var(--rot)}
+.wahl button.an[data-w=nein]{background:var(--gruen-hell);border-color:var(--gruen);color:var(--gruen)}
+.zeile input.textfeld{max-width:290px;padding:5px 9px;font-size:12.5px}
+
+/* ---------- Regler ---------- */
+.regler-zeile{display:grid;grid-template-columns:1fr 220px 44px;gap:12px;align-items:center;padding:7px 0}
+.regler-zeile .name{font-size:13px}
+.regler-zeile input[type=range]{width:100%;accent-color:var(--akzent)}
+.regler-wert{
+  display:grid;place-items:center;height:30px;border-radius:7px;font-weight:700;
+  font-variant-numeric:tabular-nums;background:var(--grau-hell);
+}
+.regler-wert.gut{background:var(--gruen-hell);color:var(--gruen)}
+.regler-wert.mittel{background:var(--gelb-hell);color:var(--gelb)}
+.regler-wert.schlecht{background:var(--rot-hell);color:var(--rot)}
+
+/* ---------- Zeiten ---------- */
+.zeit-zeile{display:flex;align-items:center;gap:8px;padding:4px 0}
+.zeit-zeile .name{flex:1;font-size:13px}
+.zeit-zeile input{width:104px;text-align:center}
+.zeit-zeile button{padding:6px 10px;font-size:12px}
+
+/* ---------- SAA-Panel ---------- */
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{
+  border:1px solid var(--rand);background:var(--flaeche);padding:6px 11px;border-radius:20px;
+  font-size:12px;cursor:pointer;color:var(--text2);
+}
+.tabs button.aktiv{background:var(--akzent);border-color:var(--akzent);color:#fff}
+.pdf-rahmen{width:100%;height:calc(100vh - 230px);min-height:460px;border:1px solid var(--rand);border-radius:8px;background:var(--flaeche2)}
+.such-zeile{display:flex;gap:8px;margin-bottom:10px}
+.treffer{max-height:230px;overflow:auto;border:1px solid var(--rand);border-radius:8px}
+.treffer div{padding:8px 11px;border-bottom:1px solid var(--rand);cursor:pointer;font-size:12px}
+.treffer div:hover{background:var(--flaeche2)}
+.treffer .s{color:var(--akzent);font-weight:600}
+
+/* ---------- Mündliche Prüfung ---------- */
+.frage-karte{border:1px solid var(--rand);border-radius:var(--radius);margin-bottom:12px;background:var(--flaeche);overflow:hidden}
+.frage-kopf{display:flex;align-items:flex-start;gap:12px;padding:13px 15px}
+.frage-nr{
+  display:grid;place-items:center;width:26px;height:26px;border-radius:7px;flex-shrink:0;
+  background:var(--akzent-hell);color:var(--akzent);font-weight:700;font-size:12px;
+}
+.frage-text{flex:1;font-size:14.5px;font-weight:500;line-height:1.5}
+.frage-werkzeuge{display:flex;gap:6px;flex-shrink:0}
+.frage-werkzeuge button{padding:5px 10px;font-size:12px}
+.antwort-box{
+  margin:0 15px 13px;padding:11px 13px;background:var(--flaeche2);border-left:3px solid var(--gruen);
+  border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.55;
+}
+.antwort-box .quelle{margin-top:8px;font-size:11.5px;color:var(--text3);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.antwort-box .quelle button{padding:3px 9px;font-size:11px}
+.frage-fuss{display:flex;align-items:center;gap:12px;padding:10px 15px;border-top:1px solid var(--rand);background:var(--flaeche2)}
+.frage-fuss input[type=range]{flex:1;accent-color:var(--akzent)}
+.frage-fuss input[type=text]{flex:2}
+
+/* ---------- Ergebnis ---------- */
+.ergebnis-raster{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:900px){.ergebnis-raster{grid-template-columns:repeat(2,1fr)}}
+.kachel{border:1px solid var(--rand);border-radius:var(--radius);padding:14px;text-align:center;background:var(--flaeche2)}
+.kachel .zahl{font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.kachel .beschriftung{font-size:11.5px;color:var(--text2);margin-top:4px}
+.urteil{padding:18px;border-radius:var(--radius);text-align:center;font-size:22px;font-weight:700;letter-spacing:.5px}
+.urteil.ja{background:var(--gruen-hell);color:var(--gruen)}
+.urteil.nein{background:var(--rot-hell);color:var(--rot)}
+.ko-liste label{display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:13px;cursor:pointer}
+.ko-liste input{margin-top:3px;accent-color:var(--rot)}
+
+/* ---------- Tabelle Archiv ---------- */
+table.liste{width:100%;border-collapse:collapse;font-size:13px}
+table.liste th{text-align:left;padding:8px 10px;border-bottom:2px solid var(--rand);font-size:12px;color:var(--text2)}
+table.liste td{padding:8px 10px;border-bottom:1px solid var(--rand)}
+table.liste tr:hover td{background:var(--flaeche2)}
+
+/* ---------- Modal & Toast ---------- */
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);display:grid;place-items:center;z-index:100;padding:20px}
+.modal[hidden]{display:none}
+[hidden]{display:none !important}
+.modal-box{background:var(--flaeche);border-radius:12px;width:min(1100px,96vw);max-height:92vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-kopf{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--rand)}
+.modal-inhalt{padding:16px;overflow:auto}
+.hinweis-leiste{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:200;
+  background:var(--text);color:var(--bg);padding:11px 20px;border-radius:9px;font-size:13.5px;
+  box-shadow:0 8px 26px rgba(0,0,0,.28);
+}
+.merker{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
+.merker.gut{background:var(--gruen-hell);color:var(--gruen)}
+.merker.warn{background:var(--gelb-hell);color:var(--gelb)}
+.merker.schlecht{background:var(--rot-hell);color:var(--rot)}
+.leer{padding:30px;text-align:center;color:var(--text3);font-size:13px}
+.tastatur-hilfe{font-size:11.5px;color:var(--text3);display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.tastatur-hilfe kbd{
+  border:1px solid var(--rand);border-bottom-width:2px;border-radius:4px;padding:1px 6px;
+  font-family:ui-monospace,monospace;font-size:11px;background:var(--flaeche2);
+}
+
+/* ---------- Seitenansicht SAA/BPR & Lehrbuch ---------- */
+.bild-rahmen{
+  height:calc(100vh - 300px);min-height:420px;overflow:auto;
+  border:1px solid var(--rand);border-radius:8px;background:var(--flaeche2);padding:6px;
+}
+.bild-rahmen.klein-rahmen{height:420px;min-height:0}
+.seiten-bild{display:block;width:100%;height:auto;border-radius:4px}
+.blaettern{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.blaettern .knopf{padding:5px 11px;font-size:13px}
+.modal-inhalt .seiten-bild{max-width:840px;margin:0 auto}
+
+/* ---------- optionale Abschnitte & Zusatzfelder ---------- */
+.abschnitt.inaktiv .abschnitt-kopf{opacity:.55}
+.schalter{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text2);cursor:pointer}
+.schalter input{accent-color:var(--akzent)}
+.zeile select.auswahlfeld{max-width:190px;padding:5px 8px;font-size:12.5px}
+.zeile .zusatzfeld[hidden]{display:none !important}
+.knopf.loeschen:hover{background:var(--rot-hell);border-color:var(--rot);color:var(--rot)}
+
+/* ---------- Ablaufliste & Zeitübersicht ---------- */
+ol.ablauf{margin:0;padding-left:22px}
+ol.ablauf li{padding:3px 0;font-size:13.5px}
+ol.ablauf li::marker{color:var(--akzent);font-weight:700}
+tr.block-zeile td{background:var(--flaeche2);border-top:1px solid var(--rand)}
+tr.gesamt-zeile td{background:var(--akzent-hell);border-top:2px solid var(--akzent)}
+.zeit-zeile.hervor{background:var(--gelb-hell);border-radius:8px;padding:4px 8px;margin-top:6px}
+.zeit-zeile.hervor .name{font-weight:600}
+.schritte{max-height:none}
+.schritte button{font-size:12.5px;padding:6px 10px}
+
+/* ---------- Urhebervermerk ---------- */
+footer.siegel{
+  text-align:center;padding:14px 18px 26px;font-size:10.5px;color:var(--text3);
+  letter-spacing:.2px;
+}
+
+/* ---------- Hinweis auf fehlende Quellen ---------- */
+.karte.warnung{border-color:var(--gelb);background:var(--gelb-hell)}
+.punkt.warn{background:var(--gelb)}
+.quelle-zeile{display:flex;gap:10px;align-items:flex-start;padding:5px 0}
+.quelle-zeile .pfad{font-size:11px;color:var(--text2);word-break:break-all;margin-top:2px}
+
+/* ---------- Teilbewertung, Spiegelung, Anmerkungen ---------- */
+.wahl.breit button{min-width:auto;padding:0 12px;font-size:12.5px}
+.zeile.zeile-breit{flex-direction:column;align-items:stretch;gap:6px}
+.zeile-kopf{display:flex;align-items:center;gap:10px}
+.teile{display:flex;align-items:center;gap:6px;padding:2px 0 4px 2px;flex-wrap:wrap}
+.teile .teil{
+  width:30px;height:28px;border:1px solid var(--rand);background:var(--flaeche);
+  border-radius:7px;cursor:pointer;font-weight:600;font-size:12.5px;color:var(--text3);
+}
+.teile .teil.an{background:var(--gruen-hell);border-color:var(--gruen);color:var(--gruen)}
+.spiegel-hinweis{color:var(--akzent);font-weight:700}
+.klein-merker{font-size:10px;margin-left:6px;padding:1px 6px}
+.anmerkung{padding:6px 12px 10px}
+.anmerkung input{width:100%;padding:6px 10px;font-size:12.5px;background:var(--flaeche)}
+.karte.rhythmus .wahl.breit{gap:8px}
+.karte.rhythmus .wahl button{height:38px;flex:1}
+.regler-zeile.automatisch{opacity:.95}
+.auto-balken{height:10px;border-radius:5px;background:var(--grau-hell);overflow:hidden}
+.auto-balken span{display:block;height:100%;background:var(--akzent);border-radius:5px;transition:width .15s}
+label.nicht-bestanden{
+  display:flex;gap:9px;align-items:center;font-size:13.5px;cursor:pointer;
+  padding:8px 10px;border:1px solid var(--rand);border-radius:8px;margin-top:10px;
+}
+label.nicht-bestanden input{accent-color:var(--rot)}
+label.nicht-bestanden:hover{background:var(--rot-hell);border-color:var(--rot)}
+select.steller{max-width:170px;padding:5px 8px;font-size:12px}
+.frage-nr.eigen{background:var(--gelb-hell);color:var(--gelb)}
+
+/* ---------- Anmerkungen im Fachgespräch ---------- */
+.karte.anmerkungen{border-left:3px solid var(--gelb)}
+.notiz-zeile{padding:7px 0;border-bottom:1px solid var(--rand)}
+.notiz-zeile:last-child{border-bottom:0}
+.notiz-quelle{font-size:11px;color:var(--text3);font-weight:600}
+.notiz-quelle span{font-weight:400}
+.notiz-text{font-size:13.5px;margin-top:2px}
+
+/* ---------- Zeitrahmen und Noten ---------- */
+.karte.zeitgrenze table.liste td{padding:5px 8px}
+.ueberzogen{color:var(--rot)}
+.notenergebnis{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--flaeche2);font-size:14px}
+.wahl button[data-w=teilweise].an{background:var(--gelb-hell);border-color:var(--gelb);color:var(--gelb)}
+
+/* ---------- Noten und Zahlenfeld ---------- */
+.note-zeile{display:flex;align-items:center;gap:12px;padding:6px 0}
+.note-zeile .name{flex:1;font-size:13.5px}
+.note-zeile select{width:110px}
+.notentext{font-size:12.5px;color:var(--text2);min-width:120px}
+.notentext.schlecht{color:var(--rot);font-weight:600}
+.karte.note-karte{border-left:3px solid var(--akzent)}
+.zahlfeld{display:flex;align-items:center;gap:5px}
+.zahlfeld input{width:62px;padding:5px 7px;font-size:12.5px;text-align:right}
+.zahlfeld .einheit{font-size:11.5px;color:var(--text3)}
+
+/* ---------- Fragen-Datenbank ---------- */
+input.fd-suche{font-size:15px;padding:11px 14px;margin-bottom:10px}
+.fd-liste{display:flex;flex-direction:column;gap:8px;max-height:58vh;overflow:auto;padding-right:4px}
+.fd-eintrag{border:1px solid var(--rand);border-radius:9px;padding:10px 12px;background:var(--flaeche)}
+.fd-frage{font-size:14px;font-weight:500;line-height:1.45}
+.fd-herkunft{margin-top:5px}
+.fd-antwort{margin-top:8px;padding:8px 10px;background:var(--flaeche2);border-left:3px solid var(--gruen);
+  border-radius:0 7px 7px 0;font-size:13px;line-height:1.5}
+.fd-knoepfe{display:flex;gap:6px;margin-top:8px}
+.fd-knoepfe .knopf{padding:4px 11px;font-size:12px}
+mark{background:var(--gelb-hell);color:inherit;border-radius:3px;padding:0 1px}
+
+/* ---------- Uhr im Kopf (Zeitmessung je Prüfungsteil) ---------- */
+.uhr{
+  display:flex;align-items:center;gap:7px;padding:3px 4px 3px 9px;border-radius:8px;
+  border:1px solid var(--rand);background:var(--flaeche2);
+}
+.uhr.laeuft{border-color:var(--akzent);background:var(--akzent-hell)}
+.uhr.pause{border-color:var(--gelb);background:var(--gelb-hell)}
+.uhr.ueber{border-color:var(--rot);background:var(--rot-hell)}
+.uhr.fertig{opacity:.7}
+.uhr-teil{font-size:10.5px;color:var(--text2);text-transform:uppercase;letter-spacing:.4px}
+.uhr-zeit{
+  font:600 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-variant-numeric:tabular-nums;min-width:52px;text-align:right;
+}
+.uhr.ueber .uhr-zeit{color:var(--rot)}
+.uhr-knopf{
+  border:1px solid var(--rand);background:var(--flaeche);border-radius:6px;
+  padding:2px 7px;font-size:11px;cursor:pointer;color:var(--text2);line-height:1.5;
+}
+.uhr-knopf:hover{background:var(--grau-hell)}
+
+/* ---------- Fallbeispiel in der rechten Spalte ---------- */
+.karte.fallakte{border-left:3px solid var(--gruen)}
+.fall-rahmen{
+  height:calc(100vh - 420px);min-height:360px;overflow:auto;
+  border:1px solid var(--rand);border-radius:8px;background:var(--flaeche2);padding:6px;
+}
+.fall-rahmen.gross{height:calc(100vh - 230px)}
+.rechts-umschalter{display:flex;gap:5px;margin-bottom:12px}
+.rechts-umschalter button{
+  flex:1;border:1px solid var(--rand);background:var(--flaeche);border-radius:8px;
+  padding:7px 10px;font-size:12.5px;font-weight:500;cursor:pointer;color:var(--text2);
+}
+.rechts-umschalter button.aktiv{background:var(--akzent);border-color:var(--akzent);color:#fff}
+
+/* ---------- Reihenfolge der Prüfungsteile ---------- */
+.reihenfolge{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.reihenfolge .teilchip{
+  padding:7px 14px;border:1px solid var(--rand);border-radius:8px;background:var(--flaeche2);
+  font-size:13px;font-weight:500;
+}
+.reihenfolge .teilchip .klein{display:block}
+.reihenfolge .pfeil{color:var(--text3);font-size:16px}
+
+/* ---------- Start eines Prüfungsteils, ganz oben in der Station ---------- */
+.karte.start-oben{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border-left:3px solid var(--akzent);background:var(--akzent-hell);
+}
+.karte.start-oben.gesetzt{border-left-color:var(--gruen);background:var(--flaeche)}
+.karte.start-oben .start-text{font-size:15px;font-weight:600}
+.karte.start-oben input[type=time]{width:118px;text-align:center;background:var(--flaeche)}
+.karte.start-oben .klein{flex-basis:100%;margin:0}
+@media(min-width:560px){.karte.start-oben .klein{flex-basis:auto;margin-left:auto}}
+
+/* ---------- Unbewertetes sichtbar machen ---------- */
+.merker.offen{background:var(--grau-hell);color:var(--text3);border:1px dashed var(--rand)}
+.regler-wert.offen{color:var(--text3);background:transparent;border:1px dashed var(--rand)}
+.regler-zeile.unbewertet input[type=range]{opacity:.45}
+.regler-zeile.unbewertet .name{color:var(--text3)}
+input[type=range].unbewertet{opacity:.45}
+.frage-karte.unbewertet{border-left:3px solid var(--rand)}
+.karte > h2 .zaehler{margin-left:auto;font-size:11.5px;font-weight:400;color:var(--text3)}
+.karte > h2 .zaehler.offen{color:var(--gelb)}
+.karte > h2 .zaehler.fertig{color:var(--gruen)}
+p.klein.offen-hinweis{color:var(--gelb)}
+
+/* ---------- Hinweisleiste mit Rückgängig ---------- */
+.toast-knopf{
+  margin-left:12px;border:1px solid rgba(255,255,255,.4);background:transparent;color:inherit;
+  border-radius:6px;padding:2px 10px;font-size:12px;cursor:pointer;
+}
+.toast-knopf:hover{background:rgba(255,255,255,.15)}
+
+/* ---------- Vollständigkeitsprüfung ---------- */
+.karte.vollstaendig{border-left:3px solid var(--gelb)}
+.karte.vollstaendig.gut{border-left-color:var(--gruen)}
+.fehlt-zeile{
+  display:flex;align-items:center;gap:12px;padding:5px 0;border-bottom:1px solid var(--rand);
+  font-size:13.5px;
+}
+.fehlt-zeile:last-child{border-bottom:0}
+.fehlt-zeile span{flex:1}
+.fehlt-zeile .knopf{padding:4px 11px;font-size:12px}
+
+/* ---------- K.-o.-Übersicht auf der Abschlussseite ---------- */
+.ko-gesetzt{font-size:13.5px;color:var(--rot);padding:3px 0}
+details > summary{cursor:pointer;padding:6px 0;color:var(--text2)}
+details[open] > summary{margin-bottom:4px}
+
+/* ---------- Protokollvorschau ---------- */
+iframe.vorschau-rahmen{
+  width:100%;height:68vh;border:1px solid var(--rand);border-radius:8px;background:#fff;
+}
+
+/* ---------- Pflegebereich ---------- */
+.karte.pflege-kopf{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.karte.pflege-kopf > div:first-child{flex:1;min-width:260px}
+.pflege-kopf-rechts{display:flex;align-items:center;gap:12px;margin-left:auto}
+.pflege-stand{font-size:11.5px;color:var(--gruen)}
+.pflege-stand.offen{color:var(--gelb);font-weight:600}
+.rechts-umschalter.pflege-reiter{flex-wrap:wrap}
+.pflege-leiste{display:flex;gap:8px;flex-wrap:wrap}
+.karte.pflege-frage{padding:12px 14px}
+.pflege-frage-kopf{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.pflege-frage .raster{margin-top:10px}
+.pflege-frage textarea{min-height:60px}
+select.verschieben{max-width:230px;padding:5px 8px;font-size:12px}
+.pflege-liste{display:flex;flex-direction:column;gap:6px}
+.pflege-zeile{display:flex;align-items:center;gap:8px}
+.pflege-zeile input[type=text]{flex:1}
+.pflege-zeile input.schmal{width:92px;flex:none;text-align:center}
+.pflege-zeile .knopf{padding:6px 10px;font-size:12px}
+.pflege-zeile .frage-nr{flex:none}
+.pflege-block{border:1px solid var(--rand);border-radius:9px;padding:10px 12px;margin-bottom:10px;
+  display:flex;flex-direction:column;gap:6px;background:var(--flaeche2)}
+
+/* ---------- Prüfbericht ---------- */
+.pruef-zusammenfassung{display:flex;gap:8px;margin:14px 0 10px}
+.pruef-zeile{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--rand);font-size:13.5px}
+.pruef-zeile:last-child{border-bottom:0}
+.pruef-zeichen{width:20px;text-align:center;font-weight:700}
+.pruef-zeile.fehler .pruef-zeichen{color:var(--rot)}
+.pruef-zeile.warnung .pruef-zeichen{color:var(--gelb)}
+.pruef-zeile.ok .pruef-zeichen{color:var(--gruen)}
+.pruef-hinweis{font-size:11.5px;color:var(--text3);margin-top:2px;word-break:break-word}
+
+/* ---------- Mitlaufende Uhr, sobald der Kopf weggescrollt ist ---------- */
+.uhr.uhr-schwebend{
+  position:fixed;top:10px;right:14px;z-index:60;padding:5px 11px;
+  box-shadow:var(--schatten);
+}
+.uhr.uhr-schwebend .uhr-zeit{font-size:15px}
+@media print{ .uhr-schwebend{display:none} }
+
+/* ---------- Durchgehendes Notizfeld ---------- */
+.karte.notiz-gesamt{border-left:3px solid var(--gelb)}
+.karte.notiz-gesamt textarea{min-height:66px;background:var(--flaeche)}
+.karte.notiz-gesamt > h2 .zaehler{margin-left:auto;font-size:11px;font-weight:400;color:var(--text3)}
+
+/* ---------- Kursübersicht ---------- */
+.kurs-block{border:1px solid var(--rand);border-radius:9px;margin-bottom:8px;overflow:hidden}
+.kurs-block.offen{border-color:var(--akzent)}
+.kurs-kopf{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 12px;
+  background:var(--flaeche2);cursor:pointer;user-select:none;font-size:13.5px;
+}
+.kurs-kopf:hover{background:var(--grau-hell)}
+.kurs-pfeil{width:14px;color:var(--text3)}
+.kurs-zahlen{display:flex;align-items:flex-end;gap:18px;padding:12px;flex-wrap:wrap}
+.notenverteilung{display:flex;align-items:flex-end;gap:10px}
+.noten-saeule{display:flex;flex-direction:column;align-items:center;gap:3px;width:30px}
+.noten-saeule.leer{opacity:.35}
+.noten-zahl{font-size:11px;color:var(--text2);font-variant-numeric:tabular-nums}
+.noten-balken{width:100%;background:var(--akzent);border-radius:3px 3px 0 0}
+.noten-saeule.leer .noten-balken{background:var(--rand)}
+.noten-note{font-size:11px;color:var(--text3);border-top:1px solid var(--rand);width:100%;text-align:center;padding-top:2px}
+.kurs-block table.liste{margin:0}
+
+/* ---------- Warnung bei fehlender Verbindung zum Programm ---------- */
+.verbindung-weg{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  padding:11px 18px;background:var(--rot-hell);border-top:2px solid var(--rot);
+  color:var(--text);font-size:13.5px;
+}
+.verbindung-weg strong{color:var(--rot)}
+.verbindung-weg span{flex:1;min-width:220px}
+.verbindung-weg .knopf{background:var(--flaeche)}
+
+/* ---------- Zeitstrahl ---------- */
+.zs-spur{position:relative;height:30px;margin:6px 4px 2px}
+.zs-achse{position:absolute;left:0;right:0;top:14px;height:3px;border-radius:2px;background:var(--rand)}
+.zs-marke{
+  position:absolute;top:8px;width:15px;height:15px;margin-left:-7px;border-radius:50%;
+  border:2px solid var(--flaeche);background:var(--grau);cursor:default;
+}
+.zs-marke.station{background:var(--akzent)}
+.zs-marke.nachforderung{background:var(--rot)}
+.zs-marke.massnahme{background:var(--gruen)}
+.zs-skala{display:flex;justify-content:space-between;font-size:11px;color:var(--text3);
+  margin:0 4px 12px;font-variant-numeric:tabular-nums}
+.zs-punkt{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;
+  background:var(--grau);vertical-align:-1px}
+.zs-punkt.station{background:var(--akzent)}
+.zs-punkt.nachforderung{background:var(--rot)}
+.zs-punkt.massnahme{background:var(--gruen)}
+table.zs-liste td:first-child{width:78px;font-variant-numeric:tabular-nums;color:var(--text2)}
+table.zs-liste td:nth-child(2){width:78px;font-variant-numeric:tabular-nums}
+tr.zs-station td{font-weight:600}
+.merker.stempel{background:var(--akzent-hell);color:var(--akzent);cursor:pointer;
+  font-variant-numeric:tabular-nums}
+
+/* ---------- Dreistufige Antwortbewertung ---------- */
+.wahl.antwort-wahl{flex:none}
+.wahl.antwort-wahl button{min-width:auto;padding:0 13px;font-size:12.5px;white-space:nowrap}
+.frage-fuss input.pflichtnotiz{border-color:var(--gelb);background:var(--gelb-hell)}
+
+/* ---------- Fragen der Fachprüfer:innen ---------- */
+.karte.pruefer-fragen{border-left:3px solid var(--akzent)}
+.pruefer-zeile{border:1px solid var(--rand);border-radius:9px;margin-bottom:9px;overflow:hidden;background:var(--flaeche)}
+.pruefer-kopf{display:flex;align-items:center;gap:9px;padding:9px 11px}
+.pruefer-kopf input[type=text]{flex:1}
+.pruefer-fuss{display:flex;align-items:center;gap:10px;padding:9px 11px;
+  border-top:1px solid var(--rand);background:var(--flaeche2);flex-wrap:wrap}
+.pruefer-fuss input[type=text]{flex:1;min-width:180px}
+.pruefer-fuss input.pflichtnotiz{border-color:var(--gelb);background:var(--gelb-hell)}
+.merker.stempel[hidden]{display:none !important}
+.pruefer-name{flex:1;font-size:13.5px}
+
+/* ---------- Bedienung mit dem Finger (iPad) ---------- */
+html{-webkit-text-size-adjust:100%}
+button,.knopf,.wahl button,.schritte button,.tabs button{touch-action:manipulation}
+
+@media (pointer: coarse){
+  /* Eingabefelder mindestens 16px, sonst zoomt iOS beim Antippen hinein */
+  input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{
+    font-size:16px;padding:11px 12px;
+  }
+  .wahl button{min-width:52px;height:44px;font-size:17px}
+  .wahl.breit button{min-width:auto;padding:0 16px;height:44px;font-size:14px}
+  .wahl.antwort-wahl button{padding:0 14px}
+  .knopf{padding:11px 16px;font-size:14px}
+  .knopf.gross{padding:14px 24px}
+  .zeile{padding:9px 12px;gap:12px}
+  .zeile .titel{font-size:14.5px}
+  .abschnitt-kopf{padding:12px}
+  .abschnitt-kopf h3{font-size:15px}
+  .abschnitt-kopf .schnell button{padding:7px 12px;font-size:12.5px}
+  .schritte button{padding:10px 13px;font-size:13.5px}
+  .frage-werkzeuge button{padding:9px 13px}
+  .zeit-zeile{padding:7px 0}
+  .zeit-zeile input{width:124px}
+  .zeit-zeile button{padding:10px 14px;font-size:13px}
+  .tabs button{padding:9px 13px;font-size:13px}
+  .blaettern .knopf{padding:9px 14px}
+  .teile button.teil{min-width:40px;height:38px}
+  .ko-liste label{padding:9px 0}
+  .ko-liste input[type=checkbox],.schalter input,label.nicht-bestanden input{
+    width:22px;height:22px;
+  }
+  input[type=range]{height:30px}
+  .uhr-knopf{padding:7px 11px;font-size:13px}
+  .fehlt-zeile .knopf{padding:8px 13px}
+  .pruef-zeile{padding:10px 0}
+  /* Tastaturhilfe ergibt ohne Tastatur keinen Sinn */
+  .tastatur-hilfe{display:none}
+}
+
+/* Hochkant auf dem iPad: eine Spalte, Unterlagen zuerst erreichbar */
+@media (pointer: coarse) and (max-width:1150px){
+  .klebrig{position:static}
+  .arbeit{gap:10px}
+  main{padding:12px}
+}
+
+/* ---------- Nachschlagen statt PDF (iPad-Fassung) ---------- */
+.nachschlag-zeile{display:flex;justify-content:space-between;gap:12px;padding:7px 0;
+  border-bottom:1px solid var(--rand);font-size:13.5px}
+.nachschlag-zeile:last-child{border-bottom:0}
+.nachschlag-zeile.klein{font-size:11.5px;color:var(--text3)}
+
+/* ---------- Start-Diagnose ---------- */
+pre.startfehler{
+  margin:16px;padding:16px;border:2px solid var(--rot);border-radius:10px;
+  background:var(--rot-hell);color:var(--text);font-size:13px;line-height:1.5;
+  white-space:pre-wrap;word-break:break-word;
+}
